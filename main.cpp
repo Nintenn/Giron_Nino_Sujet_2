@@ -98,7 +98,7 @@ int main()
     shader.Unbind();
     shader.Bind();
 
-    Object plan(path+"/obj/plan.obj", path+"/textures/map_monde.png");
+    Object plan(path+"/obj/scene.obj", path+"/textures/map_monde.png");
 
     Object o(path+"/obj/remixotron-plane-5675.obj",path+"/textures/texture_suzanne.png");
     //Object o(path+"/obj/dora1.obj",path+"/textures/dora1.png");
@@ -137,7 +137,7 @@ int main()
     glfwSetInputMode(window, GLFW_STICKY_KEYS, GL_TRUE);
 
     //On indique la couleur de fond
-    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glClearColor(0.5f, 0.5f, 0.5f, 0.0f);
 
     //On autorise les tests de profondeur
 
@@ -184,8 +184,7 @@ int main()
 
 
         renderer.Draw(va, o, shader);
-
-
+        renderer.Draw(va,plan,shader);
 
         ////////////////Partie rafraichissement de l'image et des évènements///////////////
 
