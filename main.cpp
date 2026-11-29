@@ -99,7 +99,7 @@ int main()
     shader.Bind();
 
 
-    Object o(path+"/obj/suzanne.obj",path+"/textures/texture_suzanne.png");
+    Object o(path+"/obj/remixotron-plane-5675.obj",path+"/textures/texture_suzanne.png");
     //Object o(path+"/obj/dora1.obj",path+"/textures/dora1.png");
     //Object o2("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/dora2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/dora2.png");
     //Object o("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/cube2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/marbre.png");
