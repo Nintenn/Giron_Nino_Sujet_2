@@ -98,9 +98,11 @@ int main()
     shader.Unbind();
     shader.Bind();
 
-    Object plan(path+"/obj/scene.obj", path+"/textures/map_monde.png");
+    Object plan(path+"/obj/scene2.obj", path+"/textures/map_monde.png");
 
     Object o(path+"/obj/remixotron-plane-5675.obj",path+"/textures/texture_suzanne.png");
+    o.position.z = 100;
+    camera.position.z = 100;
     //Object o(path+"/obj/dora1.obj",path+"/textures/dora1.png");
     //Object o2("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/dora2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/dora2.png");
     //Object o("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/cube2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/marbre.png");
