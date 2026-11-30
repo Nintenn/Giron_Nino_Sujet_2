@@ -20,7 +20,7 @@ using namespace std;
 
 int main()
 {
-    string path = "/home/user/Documents/tp_note_opengl";
+    string path = "/home/formation/Documents/tp_note_opengl/tp_note_opengl";
 /////////////////////////Initialisation de GLFW/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     if(!glfwInit()){
@@ -99,14 +99,21 @@ int main()
     shader.Bind();
 
     Object plan(path+"/obj/scene2.obj", path+"/textures/map_monde.png");
+    plan.position.x = 0;
+    plan.position.y = 0;
+    plan.position.z = 0;
 
     Object o(path+"/obj/remixotron-plane-5675.obj",path+"/textures/texture_suzanne.png");
-    o.position.z = 100;
-    camera.position.z = 100;
+    o.position.x = 0;
+    o.position.y = 10;
+    o.position.z = 0;
     //Object o(path+"/obj/dora1.obj",path+"/textures/dora1.png");
     //Object o2("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/dora2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/dora2.png");
     //Object o("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/cube2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/marbre.png");
 
+    camera.position.x = -1;
+    camera.position.y = 10;
+    camera.position.z = 5;
     glm::mat4 p = camera.getProjectionMatrix();
     glm::mat4 v = camera.getViewMatrix();
     glm::mat4 m = o.getModelMatrix();
@@ -167,7 +174,9 @@ int main()
 
         ////////////////On bouge la camera///////////////
 
-        o.rotationAngles.y=currentTime;
+        //float test = currentTime;
+        //o.rotationAngles.y=test;
+        //camera.horizontalAngle+=test;
         controls.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
         p = camera.getProjectionMatrix();
@@ -186,6 +195,10 @@ int main()
 
 
         renderer.Draw(va, o, shader);
+
+        m = plan.getModelMatrix();
+        shader.setUniformMat4f("MVP",p*v*m);
+        shader.setUniformMat4f("M", m);
         renderer.Draw(va,plan,shader);
 
         ////////////////Partie rafraichissement de l'image et des évènements///////////////
