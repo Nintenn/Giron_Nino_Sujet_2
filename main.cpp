@@ -182,6 +182,13 @@ int main()
         p = camera.getProjectionMatrix();
         v = camera.getViewMatrix();
 
+        ////////////////On accroche la position de la caméra et de l'avion/////////////////
+
+        o.position.x = camera.position.x;
+        o.position.y = camera.position.y;
+        o.position.z = camera.position.z-5;
+
+
         ///////////////Rendu de l'avion//////////////////
 
         m = o.getModelMatrix();
