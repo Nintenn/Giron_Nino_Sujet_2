@@ -114,6 +114,7 @@ int main()
     camera.position.x = -1;
     camera.position.y = 10;
     camera.position.z = 5;
+    camera.horizontalAngle = 0;
     glm::mat4 p = camera.getProjectionMatrix();
     glm::mat4 v = camera.getViewMatrix();
     glm::mat4 m = o.getModelMatrix();
@@ -185,8 +186,8 @@ int main()
         ////////////////On accroche la position de la caméra et de l'avion/////////////////
 
         o.position.x = camera.position.x;
-        o.position.y = camera.position.y;
-        o.position.z = camera.position.z-5;
+        o.position.y = camera.position.y-1;
+        o.position.z = camera.position.z+5;
 
 
         ///////////////Rendu de l'avion//////////////////
