@@ -129,7 +129,7 @@ int main()
     shader.setUniformMat4f("MVP",mvp);
     shader.setUniformMat4f("M", m);
 
-    PointLight pl(glm::vec3(0,0,15), glm::vec3(1,1,1), 50);
+    PointLight pl(glm::vec3(0,1000,0), glm::vec3(1,1,1), 200000);
     pl.Bind(&shader);
 
 
