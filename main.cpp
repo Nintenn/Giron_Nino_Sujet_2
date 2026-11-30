@@ -104,15 +104,13 @@ int main()
     plan.position.z = 0;
 
     Object o(path+"/obj/remixotron-plane-5675.obj",path+"/textures/texture_suzanne.png");
-    o.position.x = 0;
-    o.position.y = 10;
-    o.position.z = 0;
+
     //Object o(path+"/obj/dora1.obj",path+"/textures/dora1.png");
     //Object o2("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/dora2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/dora2.png");
     //Object o("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/cube2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/marbre.png");
 
     camera.position.x = -1;
-    camera.position.y = 1;
+    camera.position.y = 5;
     camera.position.z = 5;
     camera.horizontalAngle = 0;
     glm::mat4 p = camera.getProjectionMatrix();
