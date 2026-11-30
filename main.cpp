@@ -112,7 +112,7 @@ int main()
     //Object o("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/cube2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/marbre.png");
 
     camera.position.x = -1;
-    camera.position.y = 10;
+    camera.position.y = 1;
     camera.position.z = 5;
     camera.horizontalAngle = 0;
     glm::mat4 p = camera.getProjectionMatrix();
@@ -175,13 +175,16 @@ int main()
 
         ////////////////On bouge la camera///////////////
 
+        float speed=1.0;
         //float test = currentTime;
         //o.rotationAngles.y=test;
         //camera.horizontalAngle+=test;
+        camera.position.z+=deltaTime*speed;
         controls.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
         p = camera.getProjectionMatrix();
         v = camera.getViewMatrix();
+
 
         ////////////////On accroche la position de la caméra et de l'avion/////////////////
 
