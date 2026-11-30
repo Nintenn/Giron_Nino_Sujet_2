@@ -181,20 +181,15 @@ int main()
         camera.computeMatrices(width, height);
         p = camera.getProjectionMatrix();
         v = camera.getViewMatrix();
+
+        ///////////////Rendu de l'avion//////////////////
+
         m = o.getModelMatrix();
-
-
-
-
         shader.setUniformMat4f("MVP",p*v*m);
         shader.setUniformMat4f("M", m);
-
-        ////////////////On dessine///////////////
-
-
-
-
         renderer.Draw(va, o, shader);
+
+        ////////////////Rendu du plan///////////////
 
         m = plan.getModelMatrix();
         shader.setUniformMat4f("MVP",p*v*m);
