@@ -172,6 +172,10 @@ int main()
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
 
+        ////////////////Mouvement de la source de lumière///////////////
+
+        pl.position.z = pl.position.z+(deltaTime*100);
+        pl.position.y = pl.position.y+(deltaTime*100);
 
         ////////////////On bouge la camera///////////////
 
