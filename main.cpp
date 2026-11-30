@@ -155,6 +155,7 @@ int main()
     float lastTime = glfwGetTime();
     float currentTime, deltaTime;
     camera.Bind(&shader);
+    int temps=0;
 
     while(glfwGetKey(window, GLFW_KEY_ESCAPE) != GLFW_PRESS && !glfwWindowShouldClose(window)){
 
@@ -169,11 +170,14 @@ int main()
         currentTime = glfwGetTime();
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
+        temps=(temps+1)%10000000;
 
         ////////////////Mouvement de la source de lumière///////////////
 
-        pl.position.z = pl.position.z+(deltaTime*100);
-        pl.position.y = pl.position.y+(deltaTime*100);
+        //pl.position.z = pl.position.z+(deltaTime*100);
+        //pl.position.y = pl.position.y+(deltaTime*100);
+        pl.position.z = 1000*sin(temps);
+        pl.position.y = 1000*cos(temps);
 
         ////////////////On bouge la camera///////////////
 
