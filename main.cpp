@@ -183,7 +183,7 @@ int main()
         //float test = currentTime;
         //o.rotationAngles.y=test;
         //camera.horizontalAngle+=test;
-        camera.position.z+=deltaTime*speed;
+        camera.position+=controls.direction*deltaTime*speed;
         controls.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
         p = camera.getProjectionMatrix();

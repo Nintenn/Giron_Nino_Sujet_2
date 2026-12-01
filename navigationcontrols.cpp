@@ -5,6 +5,11 @@ NavigationControls::NavigationControls(GLFWwindow *window, Camera *camera, Point
 {
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
     mouseSpeed = 0.02;
+    glm::vec3 direction(
+        cos(m_Camera->verticalAngle) * sin(m_Camera->horizontalAngle),
+        sin(m_Camera->verticalAngle),
+        cos(m_Camera->verticalAngle) * cos(m_Camera->horizontalAngle)
+        );
 }
 
 void NavigationControls::update(float deltaTime, Shader *shader)
@@ -37,6 +42,8 @@ void NavigationControls::update(float deltaTime, Shader *shader)
             sin(m_Camera->verticalAngle),
             cos(m_Camera->verticalAngle) * cos(m_Camera->horizontalAngle)
         );
+
+        this->direction = direction;
 
         // Right vector
         glm::vec3 right = glm::vec3(

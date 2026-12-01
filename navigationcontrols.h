@@ -9,6 +9,7 @@ class NavigationControls : public Controls
 public:
     NavigationControls(GLFWwindow* window, Camera *camera, PointLight *pl, Object *o);
     void update(float deltaTime, Shader *shader);
+    glm::vec3 direction;
 private:
     glm::vec2 lastPosCursor;
     UserInterface interface;
