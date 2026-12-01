@@ -179,7 +179,7 @@ int main()
 
         ////////////////On bouge la camera///////////////
 
-        float speed=1.0;
+        float speed=10.0;
         //float test = currentTime;
         //o.rotationAngles.y=test;
         //camera.horizontalAngle+=test;
@@ -191,7 +191,7 @@ int main()
 
 
         ////////////////On accroche la position de la caméra et de l'avion/////////////////
-        glm::vec3 pos_cam_obj(controls.direction.x,controls.direction.y-0.5,controls.direction.z+1);
+        glm::vec3 pos_cam_obj(0,-0.5,3);
 
         o.position = camera.position+pos_cam_obj;
 
