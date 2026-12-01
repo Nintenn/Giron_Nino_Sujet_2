@@ -1,7 +1,7 @@
 #include "navigationcontrols.h"
 #include "imgui/imgui.h"
 
-NavigationControls::NavigationControls(GLFWwindow *window, Camera *camera, PointLight *pl, Object *o):Controls(window, camera), lastPosCursor(-1,-1), interface(pl, o, window)
+NavigationControls::NavigationControls(GLFWwindow *window, Camera *camera, PointLight *pl, Object *o):Controls(window, camera,o), lastPosCursor(-1,-1), interface(pl, o, window)
 {
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
     mouseSpeed = 0.02;
@@ -67,19 +67,23 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         }
         // Move forward
         if (glfwGetKey(m_Window, GLFW_KEY_W ) == GLFW_PRESS){
-            m_Camera->position += direction * deltaTime * speed;
+            //m_Camera->position += direction * deltaTime * speed;
+            m_Object->rotationAngles.x+=50;
         }
         // Move backward
         if (glfwGetKey(m_Window, GLFW_KEY_S ) == GLFW_PRESS){
-            m_Camera->position -= direction * deltaTime * speed;
+            //m_Camera->position -= direction * deltaTime * speed;
+            m_Object->rotationAngles.x-=50;
         }
         // Strafe right
         if (glfwGetKey(m_Window, GLFW_KEY_D ) == GLFW_PRESS){
-            m_Camera->position += right * deltaTime * speed;
+            //m_Camera->position += right * deltaTime * speed;
+            m_Object->rotationAngles.y+=50;
         }
         // Strafe left
         if (glfwGetKey(m_Window, GLFW_KEY_A ) == GLFW_PRESS){
-            m_Camera->position -= right * deltaTime * speed;
+            //m_Camera->position -= right * deltaTime * speed;
+            m_Object->rotationAngles.y-=50;
         }
         // go up
         if (glfwGetKey(m_Window, GLFW_KEY_SPACE ) == GLFW_PRESS){

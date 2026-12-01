@@ -3,12 +3,13 @@
 
 #include "camera.h"
 #include <GLFW/glfw3.h>
+#include "object.h"
 #include "shader.h"
 
 class Controls
 {
 public:
-    Controls(GLFWwindow* window, Camera *camera);
+    Controls(GLFWwindow* window, Camera *camera, Object *o);
     void setSpeed(float newSpeed);
 
     void setMouseSpeed(float newMouseSpeed);
@@ -19,7 +20,7 @@ protected:
     float speed;
     float mouseSpeed;
     int width,height;
-
+    Object *m_Object;
     GLFWwindow* m_Window;
 };
 

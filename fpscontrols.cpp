@@ -1,6 +1,6 @@
 #include "fpscontrols.h"
 
-FPSControls::FPSControls(GLFWwindow *window, Camera *camera):Controls(window, camera)
+FPSControls::FPSControls(GLFWwindow *window, Camera *camera, Object *o):Controls(window, camera,o)
 {
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
 }
