@@ -10,6 +10,8 @@ NavigationControls::NavigationControls(GLFWwindow *window, Camera *camera, Point
         sin(m_Camera->verticalAngle),
         cos(m_Camera->verticalAngle) * cos(m_Camera->horizontalAngle)
         );
+    glm::vec3 right;
+    glm::vec3 up;
 }
 
 void NavigationControls::update(float deltaTime, Shader *shader)
@@ -51,10 +53,10 @@ void NavigationControls::update(float deltaTime, Shader *shader)
             0,
             cos(m_Camera->horizontalAngle - 3.14f/2.0f)
         );
-
+        this->right = right;
         // Up vector : perpendicular to both direction and right
         glm::vec3 up = glm::cross( right, direction );
-
+        this -> up = up;
 
         // Move forward
         if (glfwGetKey(m_Window, GLFW_KEY_UP ) == GLFW_PRESS){
