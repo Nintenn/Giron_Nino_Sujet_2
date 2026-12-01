@@ -98,7 +98,7 @@ int main()
     shader.Unbind();
     shader.Bind();
 
-    Object plan(path+"/obj/scene2.obj", path+"/textures/map_monde.png");
+    Object plan(path+"/obj/scene3.obj", path+"/textures/map_monde.png");
     plan.position.x = 0;
     plan.position.y = 0;
     plan.position.z = 0;
