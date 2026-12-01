@@ -79,11 +79,13 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         if (glfwGetKey(m_Window, GLFW_KEY_D ) == GLFW_PRESS){
             //m_Camera->position += right * deltaTime * speed;
             m_Object->rotationAngles.y+=50;
+            m_Camera->horizontalAngle-=0.1;
         }
         // Strafe left
         if (glfwGetKey(m_Window, GLFW_KEY_A ) == GLFW_PRESS){
             //m_Camera->position -= right * deltaTime * speed;
             m_Object->rotationAngles.y-=50;
+            m_Camera->horizontalAngle+=0.1;
         }
         // go up
         if (glfwGetKey(m_Window, GLFW_KEY_SPACE ) == GLFW_PRESS){
