@@ -16,7 +16,7 @@ NavigationControls::NavigationControls(GLFWwindow *window, Camera *camera, Point
 
 void NavigationControls::update(float deltaTime, Shader *shader)
 {
-    m_Object->position.x+=deltaTime*m_Object->speed;
+
     ImGuiIO& io = ImGui::GetIO();
     io.AddMouseButtonEvent(1, 0);
 
@@ -37,8 +37,20 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         //else{
         //   lastPosCursor = glm::vec2(-1,-1);
         //}
+        glm::vec3 obj_direction(
+            cos(m_Object->rotationAngles.x) * sin(m_Object->rotationAngles.y),
+            sin(m_Object->rotationAngles.x),
+            cos(m_Object->rotationAngles.x) * cos(m_Object->rotationAngles.y)
+            );
 
+        glm::vec3 obj_right = glm::vec3(
+            sin(m_Object->rotationAngles.x - 3.14f/2.0f),
+            0,
+            cos(m_Object->rotationAngles.x - 3.14f/2.0f)
+            );
 
+        glm::vec3 obj_up = glm::cross( obj_right, obj_direction );
+        m_Object->position+=obj_direction*deltaTime*m_Object->speed;
         glm::vec3 direction(
             cos(m_Camera->verticalAngle) * sin(m_Camera->horizontalAngle),
             sin(m_Camera->verticalAngle),
@@ -75,22 +87,22 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         // Strafe right
         if (glfwGetKey(m_Window, GLFW_KEY_D ) == GLFW_PRESS){
             //m_Camera->position += right * deltaTime * speed;
-            m_Object->rotationAngles.y-=0.1;
+            m_Object->rotationAngles-=obj_up*float(0.1);
             m_Camera->horizontalAngle-=0.1;
         }
         // Strafe left
         if (glfwGetKey(m_Window, GLFW_KEY_A ) == GLFW_PRESS){
             //m_Camera->position -= right * deltaTime * speed;
-            m_Object->rotationAngles.y+=0.1;
+            m_Object->rotationAngles+=obj_up*float(0.1);
             m_Camera->horizontalAngle+=0.1;
         }
         // go up
         if (glfwGetKey(m_Window, GLFW_KEY_SPACE ) == GLFW_PRESS){
-            m_Object->rotationAngles.x-=0.1;
+            m_Object->rotationAngles-=obj_right*float(0.1);
         }
         // go down
         if (glfwGetKey(m_Window, GLFW_KEY_LEFT_SHIFT ) == GLFW_PRESS){
-            m_Object->rotationAngles.x+=0.1;
+            m_Object->rotationAngles+=obj_right*float(0.1);
         }
     }
 
