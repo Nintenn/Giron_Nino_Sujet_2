@@ -191,9 +191,11 @@ int main()
 
 
         ////////////////On accroche la position de la caméra et de l'avion/////////////////
-        glm::vec3 pos_cam_obj(0,-0.5,3);
+        glm::vec3 pos_cam_obj(0,//Décalage latéral
+                              -0.5,//Décalage vertical
+                              2);//Décalage vers l'avant
 
-        o.position = camera.position;
+        o.position = camera.position+controls.direction*pos_cam_obj[2]+controls.up*pos_cam_obj[1]+controls.right*pos_cam_obj[0];
 
 
         ///////////////Rendu de l'avion//////////////////
