@@ -27,12 +27,12 @@ void UserInterface::Draw()
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
-    ImGui::ColorEdit3("ambiant light color",&m_ambiantLightColor.x);
-    ImGui::SliderFloat3("Point light position",&m_pl->position.x,-50,50);
-    ImGui::SliderFloat("Point light power",&m_pl->power,0,10000000);
-    ImGui::ColorEdit3("Point light color",&m_pl->color.x);
-    ImGui::SliderFloat3("Object position", &m_o->position.x,-5,5);
-    ImGui::SliderFloat3("Object rotation", &m_o->rotationAngles.x,-3.14,3.14);
+    //ImGui::ColorEdit3("ambiant light color",&m_ambiantLightColor.x);
+    //ImGui::SliderFloat3("Point light position",&m_pl->position.x,-50,50);
+    ImGui::SliderFloat("Point light power",&m_pl->power,100000,1000000);
+    //ImGui::ColorEdit3("Point light color",&m_pl->color.x);
+    //ImGui::SliderFloat3("Object position", &m_o->position.x,-5,5);
+    //ImGui::SliderFloat3("Object rotation", &m_o->rotationAngles.x,-3.14,3.14);
     ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / ImGui::GetIO().Framerate, ImGui::GetIO().Framerate);
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
