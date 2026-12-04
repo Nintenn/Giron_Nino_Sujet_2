@@ -58,31 +58,16 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         glm::vec3 up = glm::cross( right, direction );
         this -> up = up;
 
-        // Move forward
-        if (glfwGetKey(m_Window, GLFW_KEY_UP ) == GLFW_PRESS){
-            m_Camera->position += direction * deltaTime * speed;
-        }
-        // Move backward
-        if (glfwGetKey(m_Window, GLFW_KEY_DOWN ) == GLFW_PRESS){
-            m_Camera->position -= direction * deltaTime * speed;
-        }
-        // Strafe right
-        if (glfwGetKey(m_Window, GLFW_KEY_RIGHT ) == GLFW_PRESS){
-            m_Camera->position += right * deltaTime * speed;
-        }
-        // Strafe left
-        if (glfwGetKey(m_Window, GLFW_KEY_LEFT ) == GLFW_PRESS){
-            m_Camera->position -= right * deltaTime * speed;
-        }
+
         // Move forward
         if (glfwGetKey(m_Window, GLFW_KEY_W ) == GLFW_PRESS){
             //m_Camera->position += direction * deltaTime * speed;
-            m_Object->rotationAngles.x-=0.1;
+
         }
         // Move backward
         if (glfwGetKey(m_Window, GLFW_KEY_S ) == GLFW_PRESS){
             //m_Camera->position -= direction * deltaTime * speed;
-            m_Object->rotationAngles.x+=0.1;
+
         }
         // Strafe right
         if (glfwGetKey(m_Window, GLFW_KEY_D ) == GLFW_PRESS){
@@ -98,11 +83,11 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         }
         // go up
         if (glfwGetKey(m_Window, GLFW_KEY_SPACE ) == GLFW_PRESS){
-            m_Camera->position += up * deltaTime * speed;
+            m_Object->rotationAngles.x-=0.1;
         }
         // go down
         if (glfwGetKey(m_Window, GLFW_KEY_LEFT_SHIFT ) == GLFW_PRESS){
-            m_Camera->position -= up * deltaTime * speed;
+            m_Object->rotationAngles.x+=0.1;
         }
     }
 
