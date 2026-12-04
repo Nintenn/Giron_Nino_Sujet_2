@@ -170,12 +170,13 @@ int main()
         currentTime = glfwGetTime();
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
-        temps=(temps+10.0);
+        temps+=0.01;
 
         ////////////////Mouvement de la source de lumière///////////////
 
-        pl.position.z = 1000*sin(temps/500.0);
-        pl.position.y = 1000*cos(temps/500.0);
+        pl.position.z = 1000*sin(temps);
+        pl.position.y = 1000*cos(temps);
+        if (temps==3.14)temps=0;
 
         ////////////////On bouge la camera///////////////
 
