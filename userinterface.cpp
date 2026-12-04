@@ -34,6 +34,7 @@ void UserInterface::Draw()
     //ImGui::SliderFloat3("Object position", &m_o->position.x,-5,5);
     //ImGui::SliderFloat3("Object rotation", &m_o->rotationAngles.x,-3.14,3.14);
     ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / ImGui::GetIO().Framerate, ImGui::GetIO().Framerate);
+    ImGui::Text("Vitesse : %.3f", m_o->speed);
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }

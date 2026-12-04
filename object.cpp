@@ -325,7 +325,7 @@ Object::Object(std::vector<glm::vec3> vertices, std::vector<glm::vec2> uvs, std:
 }
 
 Object::Object(const std::string objPath, std::string texturePath):m_vb(0), m_uvsb(0), m_normalsb(0), m_ib(0), m_texture(0),
-    position(0,0,0), rotationAngles(0,0,0)
+    position(0,0,0), rotationAngles(0,0,0),speed(10.0)
 {
 
     m_texture = new Texture(texturePath);

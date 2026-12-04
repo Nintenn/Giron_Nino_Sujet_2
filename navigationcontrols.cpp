@@ -16,7 +16,7 @@ NavigationControls::NavigationControls(GLFWwindow *window, Camera *camera, Point
 
 void NavigationControls::update(float deltaTime, Shader *shader)
 {
-
+    m_Object->position.x+=deltaTime*m_Object->speed;
     ImGuiIO& io = ImGui::GetIO();
     io.AddMouseButtonEvent(1, 0);
 
@@ -62,12 +62,13 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         // Move forward
         if (glfwGetKey(m_Window, GLFW_KEY_W ) == GLFW_PRESS){
             //m_Camera->position += direction * deltaTime * speed;
+            m_Object->speed+=0.1;
 
         }
         // Move backward
         if (glfwGetKey(m_Window, GLFW_KEY_S ) == GLFW_PRESS){
             //m_Camera->position -= direction * deltaTime * speed;
-
+            m_Object->speed-=0.1;
         }
         // Strafe right
         if (glfwGetKey(m_Window, GLFW_KEY_D ) == GLFW_PRESS){

@@ -23,6 +23,7 @@ public:
     glm::vec3 position;
     glm::vec3 rotationAngles;
     glm::mat4 getModelMatrix();
+    float speed;
 
 private:
     VertexBuffer *m_vb;
