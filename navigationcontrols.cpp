@@ -23,20 +23,20 @@ void NavigationControls::update(float deltaTime, Shader *shader)
     // On test d'abord si on est sur la fenêtre imgui ou pas
     if (!io.WantCaptureMouse){
 
-        int state = glfwGetMouseButton(m_Window, GLFW_MOUSE_BUTTON_LEFT);
-        double xpos, ypos;
-        glfwGetCursorPos(m_Window, &xpos, &ypos);
-        if(state == GLFW_PRESS){
-            if (lastPosCursor.x!=-1){
-                m_Camera->horizontalAngle+= mouseSpeed * deltaTime * float( xpos-lastPosCursor.x );
-                m_Camera->verticalAngle  += mouseSpeed * deltaTime * float( ypos-lastPosCursor.y );
-            }
-            lastPosCursor.x = xpos;
-            lastPosCursor.y = ypos;
-        }
-        else{
-           lastPosCursor = glm::vec2(-1,-1);
-        }
+        //int state = glfwGetMouseButton(m_Window, GLFW_MOUSE_BUTTON_LEFT);
+        //double xpos, ypos;
+        //glfwGetCursorPos(m_Window, &xpos, &ypos);
+        //if(state == GLFW_PRESS){
+        //    if (lastPosCursor.x!=-1){
+        //        m_Camera->horizontalAngle+= mouseSpeed * deltaTime * float( xpos-lastPosCursor.x );
+        //        m_Camera->verticalAngle  += mouseSpeed * deltaTime * float( ypos-lastPosCursor.y );
+        //    }
+       //     lastPosCursor.x = xpos;
+        //    lastPosCursor.y = ypos;
+        //}
+        //else{
+        //   lastPosCursor = glm::vec2(-1,-1);
+        //}
 
 
         glm::vec3 direction(
