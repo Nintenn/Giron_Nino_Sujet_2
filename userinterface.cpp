@@ -29,6 +29,7 @@ void UserInterface::Draw()
     ImGui::NewFrame();
     ImGui::ColorEdit3("ambiant light color",&m_ambiantLightColor.x);
     ImGui::SliderFloat3("Point light position",&m_pl->position.x,-50,50);
+    ImGui::SliderFloat("Point light power",&m_pl->power,0,10000000);
     ImGui::ColorEdit3("Point light color",&m_pl->color.x);
     ImGui::SliderFloat3("Object position", &m_o->position.x,-5,5);
     ImGui::SliderFloat3("Object rotation", &m_o->rotationAngles.x,-3.14,3.14);
