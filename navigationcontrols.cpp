@@ -62,12 +62,14 @@ void NavigationControls::update(float deltaTime, Shader *shader)
         // Move forward
         if (glfwGetKey(m_Window, GLFW_KEY_W ) == GLFW_PRESS){
             //m_Camera->position += direction * deltaTime * speed;
+            if(m_Object->speed<50)
             m_Object->speed+=0.1;
 
         }
         // Move backward
         if (glfwGetKey(m_Window, GLFW_KEY_S ) == GLFW_PRESS){
             //m_Camera->position -= direction * deltaTime * speed;
+            if(m_Object->speed>5)
             m_Object->speed-=0.1;
         }
         // Strafe right
