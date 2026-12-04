@@ -170,7 +170,7 @@ int main()
         currentTime = glfwGetTime();
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
-        temps=(temps+1.0);
+        temps=(temps+10.0);
 
         ////////////////Mouvement de la source de lumière///////////////
 
@@ -179,7 +179,7 @@ int main()
 
         ////////////////On bouge la camera///////////////
 
-        float speed=10.0;
+
         //float test = currentTime;
         //o.rotationAngles.y=test;
         //camera.horizontalAngle+=test;
